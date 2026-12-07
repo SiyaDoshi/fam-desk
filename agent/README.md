@@ -31,23 +31,25 @@ npx --yes @trychert/facetime@0.1.0-beta.10 dev --minutes 20
 
 Then make a **FaceTime Video** call to the line from your verified iPhone.
 
-### Camera: the phone camera page
+### Caller video and the Safari camera fallback
 
-The shared Chert line currently forwards only the caller's audio (the bridge publishes
-`facetime-remote-audio` but not `facetime-remote-video`; caller video needs a video-enabled
-line). Until then, the caller shows the device through a Safari page on the same iPhone:
+On a FaceTime Video call, turn on the iPhone camera and look for
+`[camera] caller video track available` in Terminal 1. FamDesk uses that track automatically.
+Check that the assigned line has [caller capture enabled](https://docs.trychert.com/facetime/audio-video#caller-capture-and-presentation).
+Caller capture and the agent's outgoing video are separate capabilities.
+
+The line used at the hackathon forwarded caller audio only. If no caller video track reaches
+FamDesk, use its Safari camera page on the same iPhone:
 
 ```sh
 npm run camera        # starts the page and a secure link, prints the link and a QR code
 ```
 
 On the iPhone (during the FaceTime call), scan the QR code or open the printed link in
-Safari, tap **Show my camera**, and point the back camera at the device. The page sends frames
-to the agent and shows the agent's red circle on the live view. The FaceTime call keeps going
-(its own camera pauses, since iOS lets one app use the camera at a time). Put the link in
-`CAMERA_LINK` in `.env.local` and `npm run ask-help` includes it in the text to Mom.
-
-If the line starts forwarding caller video, the agent uses that automatically.
+Safari, tap **Show my camera**, and point the back camera at the device. Keep the Safari page
+on screen so it can keep sending frames and display FamDesk's red circle. The FaceTime call
+continues with audio while Safari uses the camera. Put the link in `CAMERA_LINK` in `.env.local`
+and `npm run ask-help` includes it in the text to Mom.
 
 ### Web video call (no FaceTime)
 
